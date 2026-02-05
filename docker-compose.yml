@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # --- กล่องที่ 1: แอปพลิเคชันของเรา ---
+  my-app:
+    container_name: my-logger-app-container
+    build: .             # สร้างจาก Dockerfile ที่อยู่ในโฟลเดอร์ปัจจุบัน
+    ports:
+      - "3001:3000"      # เชื่อมรูเสียบปลั๊ก 3001
+    # [ไฮไลท์สำคัญ] ตั้งค่า Log ให้ Docker ไม่เก็บเยอะเกินไป จน Disk เต็ม
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"  # ไฟล์ละไม่เกิน 10MB
+        max-file: "3"    # เก็บย้อนหลังแค่ 3 ไฟล์
+
+  # --- กล่องที่ 2: Dozzle (หน้าเว็บดู Log) ---
+  dozzle:
+    container_name: dozzle-log-viewer
+    image: amir20/dozzle:latest
+    volumes:
+      # เชื่อมสายยางให้ Dozzle มองเห็น Docker ตัวอื่นๆ ในเครื่องได้
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"      # เข้าผ่าน port 8080
+    environment:
+      DOZZLE_LEVEL: info # บอก Dozzle ว่าไม่ต้องโชว์ Log รกๆ ของตัวมันเอง

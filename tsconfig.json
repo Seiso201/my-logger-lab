@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    // 1. บอกว่าเราใช้ Module แบบใหม่ล่าสุดของ Node
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+
+    // 2. การตั้งค่าพื้นฐาน
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true, // ช่วยให้ import ของเก่าๆ ได้
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  // 3. [สำคัญที่สุด] บอก ts-node ว่าให้ทำงานโหมด ESM
+  "ts-node": {
+    "esm": true,
+    "experimentalSpecifierResolution": "node"
+  }
+}
